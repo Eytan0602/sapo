@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe Técnico - Sistema PNP</title>
+    <style>
+        @page {
+            margin: 2.5cm;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 2cm;
+            background: #fff;
+            color: #000;
+        }
+        
+        .portada {
+            text-align: center;
+            padding: 5cm 0;
+            page-break-after: always;
+        }
+        
+        .portada h1 {
+            font-size: 24pt;
+            margin: 2cm 0 1cm;
+            text-transform: uppercase;
+        }
+        
+        .portada .subtitulo {
+            font-size: 16pt;
+            margin: 1cm 0;
+        }
+        
+        .portada .info {
+            margin-top: 3cm;
+            font-size: 12pt;
+        }
+        
+        h1 {
+            font-size: 18pt;
+            text-align: center;
+            margin: 1.5cm 0 1cm;
+            page-break-before: always;
+        }
+        
+        h2 {
+            font-size: 14pt;
+            margin: 1cm 0 0.5cm;
+            border-bottom: 2px solid #000;
+            padding-bottom: 0.2cm;
+        }
+        
+        h3 {
+            font-size: 12pt;
+            margin: 0.8cm 0 0.4cm;
+        }
+        
+        p {
+            text-align: justify;
+            margin: 0.5cm 0;
+        }
+        
+        .diagrama {
+            border: 1px solid #ccc;
+            padding: 1cm;
+            margin: 1cm 0;
+            background: #f9f9f9;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+            overflow-x: auto;
+        }
+        
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1cm 0;
+        }
+        
+        .tabla th {
+            background: #2c3e50;
+            color: white;
+            padding: 0.4cm;
+            text-align: left;
+            font-size: 10pt;
+        }
+        
+        .tabla td {
+            border: 1px solid #ddd;
+            padding: 0.3cm;
+            font-size: 10pt;
+        }
+        
+        .tabla tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        .codigo {
+            background: #f4f4f4;
+            border-left: 4px solid #28a745;
+            padding: 0.5cm;
+            margin: 0.5cm 0;
+            font-family: 'Courier New', monospace;
+            font-size: 9pt;
+        }
+        
+        .lista-numerada {
+            margin-left: 1cm;
+        }
+        
+        .lista-numerada li {
+            margin: 0.3cm 0;
+        }
+        
+        .nota {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 0.5cm;
+            margin: 0.5cm 0;
+        }
+        
+        .resumen {
+            background: #e7f3ff;
+            border: 2px solid #2196F3;
+            padding: 0.8cm;
+            margin: 1cm 0;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 9pt;
+            margin-top: 2cm;
+            padding-top: 0.5cm;
+            border-top: 1px solid #ccc;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+            .diagrama, .codigo {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portada">
+        <h1>INFORME TÉCNICO</h1>
+        <div class="subtitulo">
+            Sistema de Gestión de Permisos de Lunas Polarizadas
+        </div>
+        <div class="subtitulo">
+            Policía Nacional del Perú
+        </div>
+        <div class="info">
+            <p><strong>Proyecto:</strong> Portal Web PNP - Módulo de Trámites Vehiculares</p>
+            <p><strong>Tecnologías:</strong> Spring Boot, MySQL, JPA, Thymeleaf</p>
+            <p><strong>Fecha:</strong> Octubre 2025</p>
+            <p><strong>Versión:</strong> 1.0</p>
+        </div>
+    </div>
+
+    <h1>1. INTRODUCCIÓN</h1>
+    
+    <p>El presente informe técnico documenta la arquitectura, componentes y funcionamiento del Sistema de Gestión de Permisos de Lunas Polarizadas desarrollado para la Policía Nacional del Perú. Este sistema web permite a los ciudadanos solicitar permisos para la instalación de lunas polarizadas en vehículos particulares, realizar seguimiento de sus trámites y obtener certificados digitales una vez aprobados.</p>
+
+    <p>El sistema ha sido desarrollado utilizando tecnologías modernas de desarrollo web, implementando el patrón arquitectónico MVC (Modelo-Vista-Controlador) con Spring Boot como framework principal, MySQL como sistema gestor de base de datos y Thymeleaf como motor de plantillas para la generación de vistas dinámicas.</p>
+
+    <div class="resumen">
+        <h3>Objetivos del Sistema</h3>
+        <ul>
+            <li>Digitalizar el proceso de solicitud de permisos vehiculares</li>
+            <li>Validar automáticamente requisitos legales (DNI, licencia, SOAT)</li>
+            <li>Proporcionar seguimiento en tiempo real del estado de trámites</li>
+            <li>Generar certificados digitales en formato PDF</li>
+            <li>Reducir tiempos de atención y costos operativos</li>
+        </ul>
+    </div>
+
+    <h1>2. ARQUITECTURA DEL SISTEMA</h1>
+
+    <h2>2.1. Patrón Arquitectónico MVC</h2>
+
+    <p>El sistema implementa el patrón Modelo-Vista-Controlador (MVC), que separa la lógica de presentación, la lógica de negocio y el acceso a datos en tres capas independientes. Esta arquitectura facilita el mantenimiento, la escalabilidad y la reutilización de código.</p>
+
+    <div class="diagrama">
+┌─────────────────────────────────────────────────────────────────┐
+│                    CAPA DE PRESENTACIÓN                         │
+│              (Thymeleaf Templates + HTML/CSS/JS)                │
+│                                                                 │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐       │
+│  │ index    │  │   dni    │  │ licencia │  │seguimiento│       │
+│  │  .html   │  │  .html   │  │  .html   │  │  .html   │       │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘       │
+└───────┼─────────────┼─────────────┼─────────────┼──────────────┘
+        │             │             │             │
+        ▼             ▼             ▼             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                   CAPA DE CONTROLADORES                         │
+│                    (Spring MVC @Controller)                     │
+│                                                                 │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐       │
+│  │  Home    │  │   Dni    │  │ Licencia │  │Seguimiento│       │
+│  │Controller│  │Controller│  │Controller│  │Controller│       │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘       │
+└───────┼─────────────┼─────────────┼─────────────┼──────────────┘
+        │             │             │             │
+        ▼             ▼             ▼             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    CAPA DE SERVICIOS                            │
+│                     (Business Logic)                            │
+│                                                                 │
+│  ┌──────────────────┐         ┌──────────────────┐             │
+│  │  PermisoService  │         │ PermisoPdfService│             │
+│  │                  │         │                  │             │
+│  └────────┬─────────┘         └────────┬─────────┘             │
+└───────────┼──────────────────────────────┼────────────────────┘
+            │                              │
+            ▼                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                 CAPA DE PERSISTENCIA (JPA)                      │
+│                                                                 │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐           │
+│  │Solicitud│  │Licencia │  │Vehiculo │  │ Permiso │           │
+│  │Repository│  │Repository│  │Repository│  │Repository│         │
+│  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘           │
+└───────┼────────────┼────────────┼────────────┼──────────────────┘
+        │            │            │            │
+        ▼            ▼            ▼            ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    BASE DE DATOS MySQL                          │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐             │
+│  │solicitudes_ │  │  licencias  │  │  vehiculos  │             │
+│  │    dni      │  │             │  │             │             │
+│  └─────────────┘  └─────────────┘  └─────────────┘             │
+│  ┌─────────────┐  ┌─────────────────────────────┐              │
+│  │    soat     │  │ permisos_lunas_polarizadas  │              │
+│  └─────────────┘  └─────────────────────────────┘              │
+└─────────────────────────────────────────────────────────────────┘
+    </div>
+
+    <h2>2.2. Componentes del Sistema</h2>
+
+    <p>El sistema está compuesto por cinco capas principales que interactúan entre sí mediante interfaces bien definidas. A continuación se detalla cada una de estas capas:</p>
+
+    <h3>2.2.1. Capa de Presentación</h3>
+
+    <p>La capa de presentación está construida con Thymeleaf como motor de plantillas, permitiendo la generación dinámica de páginas HTML en el servidor. Esta capa incluye ocho templates principales que guían al usuario a través del proceso de solicitud de permiso:</p>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Template</th>
+                <th>Ruta</th>
+                <th>Función</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>index.html</td>
+                <td>/</td>
+                <td>Página principal con navegación a servicios</td>
+            </tr>
+            <tr>
+                <td>dni.html</td>
+                <td>/dni</td>
+                <td>Validación de identidad con CAPTCHA</td>
+            </tr>
+            <tr>
+                <td>licencia.html</td>
+                <td>/licencia</td>
+                <td>Registro de datos de licencia de conducir</td>
+            </tr>
+            <tr>
+                <td>registro-vehicular.html</td>
+                <td>/registro-vehicular</td>
+                <td>Captura de información técnica del vehículo</td>
+            </tr>
+            <tr>
+                <td>soat.html</td>
+                <td>/soat</td>
+                <td>Validación de seguro obligatorio</td>
+            </tr>
+            <tr>
+                <td>pago.html</td>
+                <td>/pago</td>
+                <td>Procesamiento de pago con código de verificación</td>
+            </tr>
+            <tr>
+                <td>seguimiento-tramite.html</td>
+                <td>/seguimiento-tramite</td>
+                <td>Consulta de estado y descarga de certificado</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Cada template implementa validaciones en el lado del cliente mediante JavaScript, proporcionando retroalimentación inmediata al usuario y reduciendo solicitudes innecesarias al servidor. Además, el sistema cuenta con un diseño responsive que se adapta a dispositivos móviles, tablets y computadoras de escritorio, así como un modo de visualización claro/oscuro que se almacena en localStorage del navegador.</p>
+
+    <h3>2.2.2. Capa de Controladores</h3>
+
+    <p>Los controladores implementan el patrón Spring MVC, gestionando las peticiones HTTP y coordinando las interacciones entre la vista y el modelo. El sistema cuenta con los siguientes controladores:</p>
+
+    <div class="codigo">
+<strong>HomeController.java</strong>
+@Controller
+public class HomeController {
+    @GetMapping("/")
+    public String index(Model model) {
+        model.addAttribute("titulo", "Policía Nacional del Perú");
+        return "index";
+    }
+}
+    </div>
+
+    <p><strong>HomeController:</strong> Renderiza la página principal del portal, que sirve como punto de entrada al sistema. Este controlador no tiene dependencias adicionales y se encarga únicamente de preparar el modelo con los atributos necesarios para la vista inicial.</p>
+
+    <p><strong>DniController:</strong> Gestiona la validación de identidad del solicitante. Este controlador es fundamental para la seguridad del sistema, ya que implementa un mecanismo de CAPTCHA que previene ataques automatizados. El proceso de validación incluye:</p>
+
+    <ol class="lista-numerada">
+        <li>Verificación del código CAPTCHA contra el valor almacenado en la sesión HTTP</li>
+        <li>Validación de formato del DNI (exactamente 8 dígitos numéricos)</li>
+        <li>Persistencia de datos en la tabla solicitudes_dni mediante SolicitudDniRepository</li>
+        <li>Almacenamiento del DNI en la sesión para uso en pasos posteriores</li>
+        <li>Redirección al siguiente paso del proceso (licencia)</li>
+    </ol>
+
+    <p><strong>LicenciaController:</strong> Procesa la información de la licencia de conducir del solicitante. Este controlador recupera el DNI previamente almacenado en la sesión y lo asocia con los datos de la licencia. Valida que los campos obligatorios estén completos y que las fechas sean coherentes (fecha de vencimiento posterior a fecha de expedición). Los datos son persistidos en la tabla licencias y el objeto completo se almacena en la sesión.</p>
+
+    <p><strong>RegistroVehicularController:</strong> Captura los datos técnicos del vehículo que será objeto del permiso. Este controlador procesa información crítica como placa, marca, modelo, año, número de motor, serie y VIN (Vehicle Identification Number). Implementa validaciones para asegurar que la placa tenga el formato correcto (tres letras seguidas de tres o cuatro dígitos) y que el VIN tenga exactamente 17 caracteres. Adicionalmente, puede recibir una foto de verificación del vehículo que se almacena como una ruta en el sistema de archivos.</p>
+
+    <p><strong>SoatController:</strong> Valida la vigencia del Seguro Obligatorio de Accidentes de Tránsito. Este controlador es fundamental para garantizar el cumplimiento de requisitos legales, ya que verifica que el seguro esté vigente y que el código SBS (Superintendencia de Banca y Seguros) sea válido. El sistema calcula automáticamente los días restantes de vigencia y actualiza el estado del SOAT (VIGENTE, POR VENCER, VENCIDO) según corresponda.</p>
+
+    <p><strong>PagoController:</strong> Gestiona el proceso de pago del trámite. Este controlador implementa un sistema de verificación mediante códigos aleatorios generados con UUID. El flujo de pago incluye:</p>
+
+    <ol class="lista-numerada">
+        <li>Generación de un código único de 8 caracteres alfanuméricos</li>
+        <li>Almacenamiento del código en la sesión con una clave compuesta (método_banco)</li>
+        <li>Validación del código ingresado por el usuario contra el valor en sesión</li>
+        <li>Generación de un PDF básico con los datos del permiso al confirmar el pago</li>
+    </ol>
+
+    <p><strong>seguimientoController:</strong> Implementa el módulo de consulta y seguimiento de trámites. Este controlador permite a los usuarios verificar el estado de su solicitud ingresando su DNI. Dependiendo del estado del trámite (EN_PROCESO, ACEPTADA, DENEGADA), el sistema muestra información diferente:</p>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Estado</th>
+                <th>Información Mostrada</th>
+                <th>Acciones Disponibles</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>EN_PROCESO</td>
+                <td>Mensaje de espera, fecha de solicitud</td>
+                <td>Ninguna (consultar nuevamente más tarde)</td>
+            </tr>
+            <tr>
+                <td>ACEPTADA</td>
+                <td>Número de resolución, fecha de aprobación</td>
+                <td>Botón "Descargar Certificado PDF"</td>
+            </tr>
+            <tr>
+                <td>DENEGADA</td>
+                <td>Motivo de rechazo, recomendaciones</td>
+                <td>Ninguna (puede iniciar nuevo trámite)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>CaptchaGenerator:</strong> Aunque técnicamente es un Servlet y no un controlador Spring, este componente es crucial para la seguridad del sistema. Genera imágenes PNG de 120x40 píxeles conteniendo un código alfanumérico de 6 caracteres. El código se almacena en la sesión HTTP y la imagen incluye líneas de ruido para dificultar la lectura automatizada por bots.</p>
+
+    <h3>2.2.3. Capa de Servicios</h3>
+
+    <p>La capa de servicios encapsula la lógica de negocio del sistema, proporcionando métodos reutilizables que pueden ser invocados desde múltiples controladores. Esta capa implementa el principio de responsabilidad única, separando las operaciones de negocio de la gestión de peticiones HTTP.</p>
+
+    <p><strong>PermisoService:</strong> Centraliza la lógica relacionada con la gestión de permisos de lunas polarizadas. Sus responsabilidades incluyen:</p>
+
+    <ul>
+        <li>Registro de nuevas solicitudes de permiso con estado inicial EN_PROCESO</li>
+        <li>Asignación automática de fecha de solicitud (LocalDate.now())</li>
+        <li>Consulta de permisos por DNI para el módulo de seguimiento</li>
+        <li>Validación de requisitos (licencia válida, SOAT vigente)</li>
+    </ul>
+
+    <p><strong>PermisoPdfService:</strong> Genera certificados digitales en formato PDF utilizando la librería OpenPDF (com.lowagie.text). Este servicio es invocado únicamente cuando un permiso ha sido ACEPTADO y el usuario solicita descargarlo. El PDF generado incluye:</p>
+
+    <ul>
+        <li>Encabezado con título "Permiso de Lunas Polarizadas"</li>
+        <li>DNI y nombre completo del titular</li>
+        <li>Placa del vehículo autorizado</li>
+        <li>Estado del trámite (ACEPTADA)</li>
+        <li>Fecha de resolución</li>
+        <li>Espacio reservado para firma digital (futuras versiones)</li>
+    </ul>
+
+    <div class="nota">
+        <strong>Nota Técnica:</strong> El sistema utiliza OpenPDF en lugar de iText debido a que iText versiones recientes requieren licencia comercial. OpenPDF es un fork open-source totalmente compatible con iText 4.x y mantiene la misma API.
+    </div>
+
+    <h3>2.2.4. Capa de Persistencia</h3>
+
+    <p>La capa de persistencia está implementada mediante Spring Data JPA, que proporciona una abstracción de alto nivel sobre Hibernate. Los repositorios extienden JpaRepository, heredando automáticamente métodos CRUD (Create, Read, Update, Delete) sin necesidad de implementación manual.</p>
+
+    <div class="codigo">
+@Repository
+public interface SolicitudDniRepository 
+    extends JpaRepository&lt;SolicitudDni, String&gt; {
+    // Hereda: save(), findById(), findAll(), delete(), etc.
+}
+
+@Repository
+public interface PermisoRepository 
+    extends JpaRepository&lt;PermisoLunasPolarizadas, Long&gt; {
+    
+    Optional&lt;PermisoLunasPolarizadas&gt; findByDni(String dni);
+    Optional&lt;PermisoLunasPolarizadas&gt; findByPlacaVehiculo(String placa);
+    List&lt;PermisoLunasPolarizadas&gt; findByEstado(EstadoTramite estado);
+}
+    </div>
+
+    <p>Los repositorios implementados son:</p>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Repository</th>
+                <th>Entidad</th>
+                <th>Tipo PK</th>
+                <th>Métodos Personalizados</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>SolicitudDniRepository</td>
+                <td>SolicitudDni</td>
+                <td>String (DNI)</td>
+                <td>Ninguno (usa métodos heredados)</td>
+            </tr>
+            <tr>
+                <td>LicenciaRepository</td>
+                <td>Licencia</td>
+                <td>Long (id)</td>
+                <td>Ninguno</td>
+            </tr>
+            <tr>
+                <td>VehiculoRepository</td>
+                <td>Vehiculo</td>
+                <td>String (placa)</td>
+                <td>Ninguno</td>
+            </tr>
+            <tr>
+                <td>SoatRepository</td>
+                <td>Soat</td>
+                <td>Long (id)</td>
+                <td>Ninguno</td>
+            </tr>
+            <tr>
+                <td>PermisoRepository</td>
+                <td>PermisoLunasPolarizadas</td>
+                <td>Long (id)</td>
+                <td>findByDni(), findByPlacaVehiculo(), findByEstado()</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2.2.5. Capa de Modelo (Entidades JPA)</h3>
+
+    <p>Las entidades JPA representan las tablas de la base de datos mediante clases Java anotadas. Cada entidad encapsula no solo los atributos de la tabla, sino también métodos de validación y lógica de negocio relacionada con el dominio.</p>
+
+    <p><strong>SolicitudDni:</strong> Almacena los datos personales del solicitante obtenidos del documento de identidad. Esta entidad utiliza el DNI como clave primaria, garantizando que cada ciudadano solo pueda tener una solicitud activa. Los campos incluyen apellido paterno, apellido materno, nombres, fecha de nacimiento, género, dirección completa con ubigeo (código de ubicación geográfica), distrito, provincia y departamento.</p>
+
+    <div class="codigo">
+@Entity
+@Table(name = "solicitudes_dni")
+public class SolicitudDni {
+    @Id
+    @Column(nullable = false, length = 8, unique = true)
+    private String dni;
+    
+    @Column(nullable = false, length = 50)
+    private String apellido_paterno;
+    
+    @Column(nullable = false, length = 50)
+    private String apellido_materno;
+    
+    // ... otros campos
+    
+    @Transient
+    private String captcha; // No se persiste en BD
+    
+    public String getNombreCompleto() {
+        return apellido_paterno + " " + apellido_materno + " " + nombres;
+    }
+}
+    </div>
+
+    <p><strong>Licencia:</strong> Representa una licencia de conducir válida emitida por el Ministerio de Transportes y Comunicaciones. Incluye el número único de licencia, categoría (A-I, A-II, B-I, B-II, etc.), fechas de expedición y vencimiento, estado actual y restricciones si las hubiera. La entidad implementa métodos de validación como estaVencida() y esValida() que verifican automáticamente la vigencia basándose en la fecha actual.</p>
+
+    <p><strong>Vehiculo:</strong> Contiene la información técnica completa del vehículo. La placa es utilizada como clave primaria y debe seguir el formato peruano de tres letras seguidas de tres o cuatro dígitos. El VIN (Vehicle Identification Number) es un código alfanumérico de 17 caracteres que identifica únicamente al vehículo a nivel mundial. La entidad incluye validaciones para placa, VIN y año de fabricación mediante los métodos placaValida(), vinValido() y anioValido().</p>
+
+    <p><strong>Soat:</strong> Modela el Seguro Obligatorio de Accidentes de Tránsito, requisito legal para circular en Perú. Esta entidad mantiene el número de póliza, compañía aseguradora, fechas de inicio y fin de cobertura, código SBS de 4 dígitos y estado. Implementa lógica de negocio mediante métodos como estaVigente(), diasRestantes() y actualizarEstadoSegunFecha(), que calcula automáticamente si el seguro está VIGENTE, POR VENCER o VENCIDO.</p>
+
+    <div class="codigo">
+public boolean estaVigente() {
+    if (fechaFin == null) return false;
+    LocalDate hoy = LocalDate.now();
+    return !fechaFin.isBefore(hoy);
+}
+
+public long diasRestantes() {
+    if (fechaFin == null) return 0;
+    LocalDate hoy = LocalDate.now();
+    return ChronoUnit.DAYS.between(hoy, fechaFin);
+}
+
+public void actualizarEstadoSegunFecha() {
+    long dias = diasRestantes();
+    if (dias < 0) {
+        this.estado = "VENCIDO";
+    } else if (dias <= 30) {
+        this.estado = "POR VENCER";
+    } else {
+        this.estado = "VIGENTE";
+    }
+}
+    </div>
+
+    <p><strong>PermisoLunasPolarizadas:</strong> Es la entidad central que consolida todo el proceso de solicitud. Almacena referencias al DNI del solicitante, nombre completo, placa del vehículo, banderas booleanas indicando si la licencia es válida y el SOAT está vigente, el estado del trámite (enumeración EstadoTramite con valores EN_PROCESO, ACEPTADA, DENEGADA), fechas de solicitud y resolución, número de resolución y motivo de denegación en caso de rechazo. Esta entidad tiene una relación OneToOne con Soat, permitiendo acceder directamente a los datos del seguro desde el permiso.</p>
+
+    <h2>2.3. Gestión de Sesiones</h2>
+
+    <p>El sistema utiliza HttpSession de Jakarta Servlet para mantener el estado entre las diferentes etapas del proceso de solicitud. Dado que el formulario está dividido en múltiples pasos, es necesario preservar la información ingresada por el usuario mientras navega entre páginas. La sesión almacena:</p>
+
+    <ul>
+        <li><strong>Datos de autenticación:</strong> DNI y código CAPTCHA para validación</li>
+        <li><strong>Datos personales:</strong> Objeto SolicitudDni completo</li>
+        <li><strong>Datos de licencia:</strong> Objeto Licencia con toda la información</li>
+        <li><strong>Datos vehiculares:</strong> Placa, marca, modelo y otros campos</li>
+        <li><strong>Datos de SOAT:</strong> Número de póliza e ID del registro</li>
+        <li><strong>Códigos de pago:</strong> Códigos aleatorios para verificación de pagos</li>
+    </ul>
+</body>
+</html>
